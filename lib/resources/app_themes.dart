@@ -6,7 +6,7 @@ class AppThemes {
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: AppColors.kTransparentColor,
     ),
-    scaffoldBackgroundColor: AppColors.kTransparentColor,
+    scaffoldBackgroundColor: AppColors.kBackgroundColor,
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.kTransparentColor,
       surfaceTintColor: AppColors.kTransparentColor,
