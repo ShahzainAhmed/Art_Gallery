@@ -4,11 +4,10 @@ import 'package:art_galleryy/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
-import 'package:home_indicator/home_indicator.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await HomeIndicator.hide();
+  AppThemes.setSystemUIOverlayStyle();
   runApp(const MyApp());
 }
 
