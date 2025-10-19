@@ -37,15 +37,16 @@ class SearchBarWidget extends StatelessWidget {
           controller: controller,
           onChanged: onChanged,
           textAlignVertical: TextAlignVertical.center,
-          style: AppTypography.kMedium14.copyWith(color: AppColors.kBlackColor),
+          style: AppTypography.inter14Medium
+              .copyWith(color: AppColors.kBlackColor),
           decoration: InputDecoration(
-            prefixIcon: const Icon(
+            prefixIcon: Icon(
               CupertinoIcons.search,
-              color: Colors.grey,
+              color: AppColors.kGreyColor,
             ),
             hintText: "Search Gallery",
-            hintStyle: AppTypography.kLight10
-                .copyWith(color: AppColors.kGreyColor, letterSpacing: 0),
+            hintStyle: AppTypography.inter10Light.copyWith(
+                color: AppColors.kGreyColor.withOpacity(0.7), letterSpacing: 0),
             border: InputBorder.none,
             focusedBorder: InputBorder.none,
             enabledBorder: InputBorder.none,
