@@ -4,7 +4,6 @@ import 'package:art_galleryy/models/art_gallery_model.dart';
 import 'package:art_galleryy/resources/app_assets.dart';
 import 'package:art_galleryy/resources/app_colors.dart';
 import 'package:art_galleryy/resources/app_typography.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
