@@ -7,12 +7,10 @@ class AppAssets {
 
   // Pictures
   static const pic1 = 'assets/pic1.png';
-  static const pic2 = 'assets/pic2.jpg';
-  static const pic3 = 'assets/pic3.jpg';
-  static const pic4 = 'assets/pic4.jpg';
-  static const pic5 = 'assets/pic5.jpg';
-  static const pic6 = 'assets/pic6.jpg';
-  static const pic7 = 'assets/pic7.jpg';
-  static const pic8 = 'assets/pic8.jpg';
-  static const pic9 = 'assets/pic9.jpg';
+  static const pic2 = 'assets/pic2.png';
+  static const pic3 = 'assets/pic3.png';
+  static const pic4 = 'assets/pic4.png';
+  static const pic5 = 'assets/pic5.png';
+  static const pic6 = 'assets/pic6.png';
+  static const pic7 = 'assets/pic7.png';
 }

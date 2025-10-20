@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:art_galleryy/models/art_gallery_model.dart';
 import 'package:art_galleryy/resources/app_assets.dart';
 import 'package:art_galleryy/resources/app_colors.dart';
 import 'package:art_galleryy/resources/app_typography.dart';
@@ -8,7 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LargeTiles extends StatelessWidget {
-  const LargeTiles({super.key});
+  final ArtGalleryModel artGalleryModel;
+  const LargeTiles({super.key, required this.artGalleryModel});
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +32,7 @@ class LargeTiles extends StatelessWidget {
           ),
           child: Center(
             child: Image.asset(
-              AppAssets.pic1,
+              artGalleryModel.imageUrl,
               height: 140.h,
               fit: BoxFit.cover,
             ),
@@ -46,7 +48,7 @@ class LargeTiles extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "Omar Mahfoudi",
+                      artGalleryModel.artist,
                       style: AppTypography.inter16Bold,
                     ),
                     Icon(
@@ -57,17 +59,18 @@ class LargeTiles extends StatelessWidget {
                   ],
                 ),
                 Text(
-                  "Morning Bird 5, 2024",
+                  artGalleryModel.subtitle,
                   style: AppTypography.interLight(11),
                 ),
-                SizedBox(height: 6.h),
+                SizedBox(height: 10.h),
                 Text(
-                  "Ink on paper",
-                  style: AppTypography.inter12Light
-                      .copyWith(color: Colors.grey[600]),
+                  artGalleryModel.medium,
+                  style: AppTypography.inter12Light.copyWith(
+                    color: Colors.grey[600],
+                  ),
                 ),
                 Text(
-                  "\$1,500",
+                  "\$${artGalleryModel.price}",
                   style: AppTypography.inter16ExtraBold,
                 ),
               ],

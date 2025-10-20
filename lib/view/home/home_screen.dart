@@ -1,12 +1,10 @@
 // ignore_for_file: deprecated_member_use
 
-import 'package:art_galleryy/resources/app_assets.dart';
-import 'package:art_galleryy/resources/app_colors.dart';
+import 'package:art_galleryy/models/art_gallery_model.dart';
 import 'package:art_galleryy/resources/app_typography.dart';
 import 'package:art_galleryy/view/home/widgets/large_tiles.dart';
 import 'package:art_galleryy/view/home/widgets/search_bar.dart';
 import 'package:art_galleryy/widgets/circle_icon.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -70,12 +68,14 @@ class HomeScreen extends StatelessWidget {
             SizedBox(
               height: 400.h,
               child: ListView.separated(
+                itemCount: artGalleryList.length,
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
                 separatorBuilder: (context, index) => SizedBox(width: 10.w),
-                itemCount: 5,
                 scrollDirection: Axis.horizontal,
                 itemBuilder: (context, index) {
-                  return LargeTiles();
+                  return LargeTiles(
+                    artGalleryModel: artGalleryList[index],
+                  );
                 },
               ),
             )
