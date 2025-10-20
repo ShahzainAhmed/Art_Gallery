@@ -7,7 +7,7 @@ class AppAssets {
 
   static const priceTag = 'assets/priceTag.png';
 
-  // Pictures
+  // Artworks
   static const pic1 = 'assets/pic1.png';
   static const pic2 = 'assets/pic2.png';
   static const pic3 = 'assets/pic3.png';
@@ -21,4 +21,12 @@ class AppAssets {
   static const category2 = 'assets/category2.png';
   static const category3 = 'assets/category3.png';
   static const category4 = 'assets/category4.png';
+
+  // Auctions
+  static const auction1 = 'assets/auction1.png';
+  static const auction2 = 'assets/auction2.png';
+  static const auction3 = 'assets/auction3.png';
+  static const auction4 = 'assets/auction4.png';
+  static const auction5 = 'assets/auction5.png';
+  static const auction6 = 'assets/auction6.png';
 }

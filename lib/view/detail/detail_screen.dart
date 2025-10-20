@@ -144,17 +144,17 @@ class DetailScreen extends StatelessWidget {
               ),
             ),
             Positioned(
-              top: 138.h,
-              right: 60,
+              top: 140.h,
+              right: 50,
               child: Transform.rotate(
-                angle: 0.46,
+                angle: 0.45,
                 child: Text(
                   "\$ ${modelData.price}",
-                  style: AppTypography.inter14ExtraBold
+                  style: AppTypography.inter16ExtraBold
                       .copyWith(color: AppColors.kWhiteColor),
                 ),
               ),
-            )
+            ),
           ],
         ),
       ),

@@ -76,3 +76,4 @@ List artGalleryList = [
     price: "1,250",
   ),
 ];
+

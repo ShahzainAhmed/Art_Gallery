@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:art_galleryy/models/art_gallery_model.dart';
+import 'package:art_galleryy/resources/app_assets.dart';
 import 'package:art_galleryy/resources/app_colors.dart';
 import 'package:art_galleryy/resources/app_typography.dart';
 import 'package:art_galleryy/routes/app_routes.dart';
@@ -17,6 +18,14 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    List auctionList = [
+      AppAssets.auction1,
+      AppAssets.auction2,
+      AppAssets.auction3,
+      AppAssets.auction4,
+      AppAssets.auction5,
+      AppAssets.auction6,
+    ];
     return Scaffold(
       body: Padding(
         padding: EdgeInsets.only(top: 70.h),
@@ -112,6 +121,26 @@ class HomeScreen extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
                 child: Text("Auctions", style: AppTypography.playfair26Medium),
+              ),
+              SizedBox(height: 20.h),
+              SizedBox(
+                height: 100.h,
+                child: ListView.separated(
+                  itemCount: auctionList.length,
+                  padding: EdgeInsets.symmetric(horizontal: 10.w),
+                  separatorBuilder: (context, index) => SizedBox(width: 10.w),
+                  scrollDirection: Axis.horizontal,
+                  itemBuilder: (context, index) {
+                    return SizedBox(
+                      height: 100.h,
+                      width: 100.w,
+                      child: Image.asset(
+                        auctionList[index],
+                        fit: BoxFit.cover,
+                      ),
+                    );
+                  },
+                ),
               ),
               SizedBox(height: 100.h),
             ],
