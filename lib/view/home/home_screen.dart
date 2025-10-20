@@ -1,12 +1,16 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:art_galleryy/models/art_gallery_model.dart';
+import 'package:art_galleryy/resources/app_colors.dart';
 import 'package:art_galleryy/resources/app_typography.dart';
+import 'package:art_galleryy/routes/app_routes.dart';
+import 'package:art_galleryy/view/detail/detail_screen.dart';
 import 'package:art_galleryy/view/home/widgets/large_tiles.dart';
 import 'package:art_galleryy/view/home/widgets/search_bar.dart';
 import 'package:art_galleryy/widgets/circle_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -59,14 +63,14 @@ class HomeScreen extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text("For You", style: AppTypography.playfair24Medium),
+                  Text("For You", style: AppTypography.playfair26Medium),
                   Icon(Icons.arrow_forward_ios_rounded),
                 ],
               ),
             ),
             SizedBox(height: 10.h),
             SizedBox(
-              height: 400.h,
+              height: 305.h,
               child: ListView.separated(
                 itemCount: artGalleryList.length,
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -75,8 +79,28 @@ class HomeScreen extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return LargeTiles(
                     artGalleryModel: artGalleryList[index],
+                    onTap: () => Get.toNamed(
+                      AppRoutes.detailScreen,
+                      arguments: artGalleryList[index],
+                    ),
                   );
                 },
+              ),
+            ),
+            Divider(
+              indent: 20.w,
+              endIndent: 20.w,
+              thickness: 1,
+              color: AppColors.kGreyColor.withOpacity(0.2),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text("Categories", style: AppTypography.playfair26Medium),
+                  Icon(Icons.arrow_forward_ios_rounded),
+                ],
               ),
             )
           ],

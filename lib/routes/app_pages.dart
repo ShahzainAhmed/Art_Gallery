@@ -1,4 +1,5 @@
 import 'package:art_galleryy/routes/app_routes.dart';
+import 'package:art_galleryy/view/detail/detail_screen.dart';
 import 'package:art_galleryy/view/home/home_screen.dart';
 import 'package:get/get.dart';
 
@@ -7,6 +8,6 @@ class AppPages {
   static var getPages = [
     // GetPage(name: AppRoutes.splashScreen, page: () => const SplashScreen()),
     GetPage(name: AppRoutes.homeScreen, page: () => const HomeScreen()),
-    // GetPage(name: AppRoutes.detailScreen, page: () => const DetailScreen()),
+    GetPage(name: AppRoutes.detailScreen, page: () => const DetailScreen()),
   ];
 }

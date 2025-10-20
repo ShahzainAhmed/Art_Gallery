@@ -5,6 +5,9 @@ class AppAssets {
   // Profile Pic
   static const profilePic = 'assets/profile.jpeg';
 
+  static const priceTag = 'assets/priceTag.png';
+
+
   // Pictures
   static const pic1 = 'assets/pic1.png';
   static const pic2 = 'assets/pic2.png';
