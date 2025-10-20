@@ -17,47 +17,60 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: EdgeInsets.only(left: 20.w, right: 20.w, top: 70.h),
+        padding: EdgeInsets.only(top: 70.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Text(
-                  "Welcome to",
-                  style:
-                      AppTypography.inter14Medium.copyWith(letterSpacing: 0.0),
-                ),
-                Spacer(),
-                CircleIconWidget(icon: Icons.menu),
-                SizedBox(width: 6.w),
-                CircleIconWidget(isIcon: false)
-              ],
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              child: Row(
+                children: [
+                  Text(
+                    "Welcome to",
+                    style: AppTypography.inter14Medium
+                        .copyWith(letterSpacing: 0.0),
+                  ),
+                  Spacer(),
+                  CircleIconWidget(icon: Icons.menu),
+                  SizedBox(width: 6.w),
+                  CircleIconWidget(isIcon: false)
+                ],
+              ),
             ),
-            Text(
-              "Arts Gallery",
-              style: AppTypography.playfair38Bold.copyWith(height: 0.6),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              child: Text(
+                "Arts Gallery",
+                style: AppTypography.playfair38Bold.copyWith(height: 0.6),
+              ),
             ),
             SizedBox(height: 30.h),
-            Row(
-              children: [
-                SearchBarWidget(),
-                SizedBox(width: 8.w),
-                CircleIconWidget(icon: Icons.notifications_active_outlined),
-              ],
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              child: Row(
+                children: [
+                  SearchBarWidget(),
+                  SizedBox(width: 8.w),
+                  CircleIconWidget(icon: Icons.notifications_active_outlined),
+                ],
+              ),
             ),
             SizedBox(height: 20.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text("For You", style: AppTypography.playfair24Medium),
-                Icon(Icons.arrow_forward_ios_rounded),
-              ],
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text("For You", style: AppTypography.playfair24Medium),
+                  Icon(Icons.arrow_forward_ios_rounded),
+                ],
+              ),
             ),
             SizedBox(height: 10.h),
             SizedBox(
               height: 400.h,
               child: ListView.separated(
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
                 separatorBuilder: (context, index) => SizedBox(width: 10.w),
                 itemCount: 5,
                 scrollDirection: Axis.horizontal,

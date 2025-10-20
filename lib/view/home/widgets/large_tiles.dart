@@ -3,8 +3,6 @@
 import 'package:art_galleryy/resources/app_assets.dart';
 import 'package:art_galleryy/resources/app_colors.dart';
 import 'package:art_galleryy/resources/app_typography.dart';
-import 'package:art_galleryy/view/home/widgets/search_bar.dart';
-import 'package:art_galleryy/widgets/circle_icon.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
