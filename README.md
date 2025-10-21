@@ -1,4 +1,32 @@
-## Arts Gallery
+# Arts Gallery
+
+## LinkedIn Post:
+
+
+Structure of app by `tree lib/ -L 2`
+```
+lib/
+├── main.dart
+├── models
+│   ├── art_gallery_model.dart
+│   └── category_model.dart
+├── resources
+│   ├── app_assets.dart
+│   ├── app_colors.dart
+│   ├── app_constants.dart
+│   ├── app_themes.dart
+│   └── app_typography.dart
+├── routes
+│   ├── app_pages.dart
+│   └── app_routes.dart
+├── view
+│   ├── detail
+│   ├── home
+│   └── splash
+└── widgets
+    ├── bottom_bar_widget.dart
+    └── circle_icon.dart
+```
 
 ## Screenshots
 
