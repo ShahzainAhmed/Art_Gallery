@@ -10,8 +10,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class LargeTiles extends StatelessWidget {
   final ArtGalleryModel artGalleryModel;
   final VoidCallback onTap;
-  const LargeTiles(
-      {super.key, required this.artGalleryModel, required this.onTap});
+
+  const LargeTiles({
+    super.key,
+    required this.artGalleryModel,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
