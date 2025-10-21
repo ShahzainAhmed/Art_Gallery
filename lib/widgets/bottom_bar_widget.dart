@@ -1,9 +1,5 @@
 import 'package:art_galleryy/resources/app_colors.dart';
-import 'package:art_galleryy/routes/app_pages.dart';
-import 'package:art_galleryy/routes/app_routes.dart';
-import 'package:art_galleryy/view/detail/detail_screen.dart';
 import 'package:art_galleryy/view/home/home_screen.dart';
-import 'package:art_galleryy/view/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
