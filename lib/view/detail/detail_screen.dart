@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:animate_do/animate_do.dart';
+import 'package:bounce/bounce.dart' as bounce;
 import 'package:art_galleryy/models/art_gallery_model.dart';
 import 'package:art_galleryy/resources/app_assets.dart';
 import 'package:art_galleryy/resources/app_colors.dart';
@@ -8,6 +9,7 @@ import 'package:art_galleryy/resources/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 
 class DetailScreen extends StatelessWidget {
   const DetailScreen({super.key});
@@ -17,14 +19,15 @@ class DetailScreen extends StatelessWidget {
     final ArtGalleryModel modelData = Get.arguments;
     return Scaffold(
       appBar: AppBar(
+        leadingWidth: 90,
         leading: IconButton(
           onPressed: () => Get.back(),
-          icon: Icon(Icons.arrow_back_ios_new),
+          icon: Icon(Iconsax.arrow_left_2),
         ),
         actions: [
           Padding(
             padding: EdgeInsets.only(right: 20.w),
-            child: Icon(Icons.more_horiz),
+            child: Icon(Iconsax.menu),
           )
         ],
       ),
@@ -77,10 +80,25 @@ class DetailScreen extends StatelessWidget {
                       child: FadeInUp(
                         delay: const Duration(milliseconds: 600),
                         duration: const Duration(milliseconds: 600),
-                        child: Image.asset(
-                          modelData.image,
-                          height: 200.h,
-                          fit: BoxFit.cover,
+                        child: bounce.Bounce(
+                          child: Container(
+                            height: 200.h,
+                            width: 170.w,
+                            decoration: BoxDecoration(
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.kBlackColor.withOpacity(0.3),
+                                  blurRadius: 3,
+                                  spreadRadius: 1,
+                                  offset: Offset(1, 1),
+                                ),
+                              ],
+                              image: DecorationImage(
+                                image: AssetImage(modelData.image),
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -156,17 +174,19 @@ class DetailScreen extends StatelessWidget {
                 FadeInUp(
                   delay: const Duration(milliseconds: 1100),
                   duration: const Duration(milliseconds: 600),
-                  child: Container(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
-                    decoration: BoxDecoration(
-                      color: AppColors.kBlackColor,
-                      borderRadius: BorderRadius.circular(8.r),
-                    ),
-                    child: Text(
-                      "Make an Offer",
-                      style: AppTypography.inter14ExtraBold
-                          .copyWith(color: AppColors.kWhiteColor),
+                  child: bounce.Bounce(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 24.w, vertical: 12.h),
+                      decoration: BoxDecoration(
+                        color: AppColors.kBlackColor,
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                      child: Text(
+                        "Make an Offer",
+                        style: AppTypography.inter14ExtraBold
+                            .copyWith(color: AppColors.kWhiteColor),
+                      ),
                     ),
                   ),
                 ),
@@ -174,32 +194,43 @@ class DetailScreen extends StatelessWidget {
             ),
             Positioned(
               top: 110.h,
-              right: 10,
+              right: 10.w,
               child: Transform.rotate(
                 angle: 0.2,
-                child: FadeInRight(
-                  delay: const Duration(milliseconds: 1400),
-                  duration: const Duration(milliseconds: 600),
-                  child: Image.asset(AppAssets.priceTag, height: 70.h),
-                ),
-              ),
-            ),
-            Positioned(
-              top: 140.h,
-              right: 50,
-              child: Transform.rotate(
-                angle: 0.46,
-                child: FadeInRight(
-                  delay: const Duration(milliseconds: 1500),
-                  duration: const Duration(milliseconds: 600),
-                  child: Text(
-                    "\$ ${modelData.price}",
-                    style: AppTypography.inter16ExtraBold
-                        .copyWith(color: AppColors.kBackgroundColor),
+                child: bounce.Bounce(
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      FadeInRight(
+                        delay: const Duration(milliseconds: 1400),
+                        duration: const Duration(milliseconds: 600),
+                        child: Image.asset(
+                          AppAssets.priceTag,
+                          height: 70.h,
+                        ),
+                      ),
+                      Positioned(
+                        right: 34.w,
+                        top: 28.h,
+                        child: Transform.rotate(
+                          angle: 0.26,
+                          child: FadeInRight(
+                            delay: const Duration(milliseconds: 1500),
+                            duration: const Duration(milliseconds: 600),
+                            child: Text(
+                              "\$ ${modelData.price}",
+                              style: AppTypography.inter16ExtraBold.copyWith(
+                                color: AppColors.kBackgroundColor,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            ),
+            )
           ],
         ),
       ),

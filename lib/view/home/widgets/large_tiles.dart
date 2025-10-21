@@ -6,6 +6,8 @@ import 'package:art_galleryy/resources/app_typography.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:iconsax/iconsax.dart';
+import 'package:like_button/like_button.dart';
 
 class LargeTiles extends StatelessWidget {
   final ArtGalleryModel artGalleryModel;
@@ -38,10 +40,23 @@ class LargeTiles extends StatelessWidget {
               ],
             ),
             child: Center(
-              child: Image.asset(
-                artGalleryModel.image,
+              child: Container(
                 height: 140.h,
-                fit: BoxFit.cover,
+                width: 120.w,
+                decoration: BoxDecoration(
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.kBlackColor.withOpacity(0.3),
+                      blurRadius: 3,
+                      spreadRadius: 1,
+                      offset: Offset(1, 1),
+                    ),
+                  ],
+                  image: DecorationImage(
+                    image: AssetImage(artGalleryModel.image),
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
             ),
           ),
@@ -58,10 +73,23 @@ class LargeTiles extends StatelessWidget {
                         artGalleryModel.artist,
                         style: AppTypography.inter16Bold,
                       ),
-                      Icon(
-                        CupertinoIcons.heart,
+                      LikeButton(
                         size: 20.sp,
-                        color: AppColors.kGreyColor.withOpacity(0.5),
+                        circleColor: CircleColor(
+                          start: AppColors.kCategory3,
+                          end: AppColors.kCategory3,
+                        ),
+                        bubblesColor: BubblesColor(
+                          dotPrimaryColor: AppColors.kCategory3,
+                          dotSecondaryColor: AppColors.kCategory3,
+                        ),
+                        likeBuilder: (bool isLiked) {
+                          return Icon(
+                            isLiked ? Iconsax.heart5 : Iconsax.heart,
+                            color: isLiked ? AppColors.kCategory3 : Colors.grey,
+                            size: 20.sp,
+                          );
+                        },
                       ),
                     ],
                   ),

@@ -19,7 +19,8 @@ class CircleIconWidget extends StatelessWidget {
         ? CircleAvatar(
             backgroundColor: AppColors.kWhiteColor,
             radius: 16.r,
-            child: Icon(icon, color: AppColors.kBlackColor, size: 14.sp))
+            child: Icon(icon, color: AppColors.kBlackColor, size: 14.sp),
+          )
         : CircleAvatar(
             radius: 20.r,
             backgroundColor: AppColors.kWhiteColor,
