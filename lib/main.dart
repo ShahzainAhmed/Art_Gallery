@@ -23,12 +23,26 @@ class MyApp extends StatelessWidget {
           title: 'Art Gallery',
           theme: AppThemes.defaultTheme,
           getPages: AppPages.getPages,
-        initialRoute: AppRoutes.splashScreen,
+          initialRoute: AppRoutes.splashScreen,
         );
       },
     );
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
