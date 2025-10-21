@@ -1,7 +1,9 @@
 ## Art Gallery
 
-## Artworks 
-https://www.artsy.net/artwork/olivia-botha-dit-kom-uit-die-bloute
+## Screenshots
 
-### UI:
-<img width="2400" height="1800" alt="image" src="https://github.com/user-attachments/assets/db0c891f-e90d-426e-b3c1-7e4e9b021aa2" />
+Here are some screenshots of the application:
+
+| Splash Screen | Home Screen                                          | Categories                       | Detail Screen                                      
+| -------------------------------------------------- | -------------------------------------------------- | ---------------------------------------------- | -------------------------------------------- |
+|  <img src="screenshots/splash.png" width="250"> | <img src="screenshots/home.png" width="250"> | <img src="screenshots/categories.png" width="250"> | <img src="screenshots/detail.png" width="250"> | 
