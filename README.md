@@ -3,7 +3,8 @@
 ## LinkedIn Post:
 https://www.linkedin.com/feed/update/urn:li:activity:7386687848151683072/
 
-Structure of app by `tree lib/ -L 2`
+## Structure
+`tree lib/ -L 2`
 ```
 lib/
 ├── main.dart
